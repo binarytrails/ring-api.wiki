@@ -60,15 +60,15 @@ There is a while loop that is used by the Ring daemon thread to poll_events(). T
 
 It is a good idea to rewritting it to keep it as clean and logically consistent as possible. However, certain parts may stay in C++ for optimization purposes.
 
-## Encoding / decoding
+## Serialization
 
-    * Cython API: Should the Unicode be decoded in the wrappers?
+* Cython API: Should the Unicode be serialized in the wrappers?
 
-        Yes, to leverage the encoding / decoding steps in the API using it.
+    Yes, to leverage the serialization steps in the API using it.
 
-    * RESTful API: Only JSON encoding or mixed?
+* RESTful API: Only JSON or mixed?
 
-        I think an API should have json and html at display the available routes correctly but it can be anything.
+    I think an API should have json and html at display the available routes correctly but it can be anything.
 
 ## Callback to Javascript from RESTful API
 
