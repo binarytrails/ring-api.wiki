@@ -1,6 +1,6 @@
-# Design
+# Architecture
 
-There are two ways to interact with the Ring-daemon. In both cases, you are using the client. You can either run a **Client script** located at the project root called *client.py* that instantiates the Client class located in *ring_api/client.py* or import the *ring_api/client.py* in **Real-time** in a Python interpreter.
+There are two ways to interact with the Ring-daemon. In both cases, you are using the client. You can either run a **Client script** located at the project root called *client.py* that instantiates the Client class located in *ring_api/client.py* or import the *ring_api/client.py* with **Interpreter** mode to a Python interpreter (i.e. IPython).
 
 ## API
 
@@ -30,7 +30,7 @@ It has a modular layout which means that the Cython API is independent of the RE
 
 First, we expose the Ring-daemon interfaces located in the */usr/include/dring/* header files. We accomplish that using Cython by rewritting the relevant parts we wish to expose. This *.pxd* files are located in the *interfaces/* directory. Afterwards, we wrap these interfaces using Cython again to sanitize between Cython <-> Python. These *.pyx* files are located in *wrappers/*.
 
-By itself, Cython wrapping may be considered an API because it is iteracting with C++ Ring-daemon. In the Real-time mode, you're using the Cython wrappers without the need to start a RESTful API server.
+By itself, Cython wrapping may be considered an API because it is iteracting with C++ Ring-daemon. In the Interpreter mode, you're using the Cython wrappers without the need to start a RESTful API server.
 
 ### RESTful API
 
@@ -40,11 +40,7 @@ The API modules which are located in the *restfulserver/api/* are receiving an i
 
 This is a general layout that we should respect in all of the API modules located in */restfulserver/api/*. As the API will become bigger, we should keep it intuitive and consitent.
 
-    /all_routes/, /<module>/routes/ -- returns available routes in JSON format.
-
-    /, /<module>/                   -- returns an HTML formatted informative page.
-
-    /<module>/<action>/<arg1>/...   -- returns actions performed by this modules.
+@TODO Define standards in a separate repository to make it easy to add it for other APIs as a submodule.
 
 ## In-development Questions
 

@@ -1,6 +1,6 @@
 # Index
 
-* [Design](https://github.com/sevaivanov/ring-api/wiki/Design)
+* [Architecture](https://github.com/sevaivanov/ring-api/wiki/Architecture)
 
 # Introduction
 
