@@ -7,64 +7,64 @@ There are two ways to interact with the Ring-daemon. In both cases, you are usin
 It has a modular layout which means that the Cython API is independent of the RESTful API.
 
     ring_api/
-        ├── client.py
-        ├── interfaces
-        │   ├── configuration_manager.pxd
-        │   └── dring.pxd
-        │
-        ├── restfulserver
-        │   ├── api
-        │   │   ├── ring.py
-        │   │   ├── root.py
-        │   │   └── user.py
-        │   └── server.py
-        │
-        ├── setup.py
-        ├── utils
-        │   └── std.pxd
-        │
-        └── wrappers
-            └── dring.pyx
+       ├── client.py
+       ├── interfaces
+       │   ├── configuration_manager.pxd
+       │   └── dring.pxd
+       │
+       ├── restfulserver
+       │   ├── api
+       │   │   ├── ring.py
+       │   │   ├── root.py
+       │   │   └── user.py
+       │   └── server.py
+       │
+       ├── setup.py
+       ├── utils
+       │   └── std.pxd
+       │
+       └── wrappers
+           └── dring.pyx
 
 ### Cython API
 
-First, we expose the Ring-daemon interfaces located in the */usr/include/dring/* header files. We accomplish that using Cython by rewritting the relevant parts we wish to expose. This *.pxd* files are located in the *interfaces/* directory. Afterwards, we wrap these interfaces using Cython again to sanitize between Cython <-> Python. These *.pyx* files are located in *wrappers/*.
+First, we expose the Ring-daemon interfaces located in the */usr/include/dring/* header files. We accomplish that using Cython by rewriting the relevant parts we wish to expose. These *.pxd* files are located in the *interfaces/* directory. Afterwards, we wrap these interfaces using Cython again to sanitize between Cython <-> Python. These *.pyx* files are located in *wrappers/*.
 
-By itself, Cython wrapping may be considered an API because it is iteracting with C++ Ring-daemon. In the Interpreter mode, you're using the Cython wrappers without the need to start a RESTful API server.
+By itself, Cython wrapping may be considered an API because it is interacting with C++ Ring-daemon. In the Interpreter mode, you're using the Cython wrappers without the need to start a RESTful API server.
 
 ### RESTful API
 
-The API modules which are located in the *restfulserver/api/* are receiving an instance of the dring during intialization which is located in the Cython wrappers. The server uses directly this instance to communicate with the Ring-daemon.
+The API modules which are located in the *restfulserver/api/* are receiving an instance of the dring during intialization which is located in the Cython wrappers. The server directly uses this instance to communicate with the Ring-daemon.
 
 #### Layout
 
-This is a general layout that we should respect in all of the API modules located in */restfulserver/api/*. As the API will become bigger, we should keep it intuitive and consitent.
+This is a general layout that we should respect in all of the API modules located in */restfulserver/api/*. As the API will become bigger, we should keep it intuitive and consistent.
 
 @TODO Define standards in a separate repository to make it easy to add it for other APIs as a submodule.
 
 ## In-development Questions
 
-It is the section where you write your uncertainties that you encountered. If you found an answer, it is good idea to write it here to share it with others.
+It is the section where you write any uncertainties that you've encountered. If you find an answer, it is good idea to write it here to share it with others.
 
 ### Threading: who controls who?
 
 Location: ring_api/client.py : Client class : _start_main_loop().
 
-There is a while loop that is used by the Ring daemon thread to poll_events(). The purpose of the poll_events() is to referesh the different events triggered by the daemon. For example, an incomming text message that would generate a certain event.
+There is a while loop that is used by the Ring daemon thread to poll_events(). The purpose of the poll_events() is to refresh the different events triggered by the daemon. For example, an incoming text message that would generate a certain event.
 
 ## Rewriting or Recycling D-Bus
 
-It is a good idea to rewritting it to keep it as clean and logically consistent as possible. However, certain parts may stay in C++ for optimization purposes.
+It is a good idea to rewrite it to keep it as clean and logically consistent as possible. However, certain parts may stay in C++ for optimization purposes.
 
 ## Serialization
 
 * Cython API: Should the Unicode be serialized in the wrappers?
 
-    Yes, to leverage the serialization steps in the API using it.
+   Yes, to leverage the serialization steps in the API using it.
 
 * RESTful API: Only JSON or mixed?
 
-    I think an API should have json and html at display the available routes correctly but it can be anything.
+   I think an API should have json and html at display the available routes correctly but it can be anything.
 
 ## Callback to Javascript from RESTful API
 
@@ -73,4 +73,3 @@ It is a good idea to rewritting it to keep it as clean and logically consistent 
 ## REST vs WebSockets
 
 @TODO
-
