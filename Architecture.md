@@ -42,34 +42,3 @@ This is a general layout that we should respect in all of the API modules locate
 
 @TODO Define standards in a separate repository to make it easy to add it for other APIs as a submodule.
 
-## In-development Questions
-
-It is the section where you write any uncertainties that you've encountered. If you find an answer, it is good idea to write it here to share it with others.
-
-### Threading: who controls who?
-
-Location: ring_api/client.py : Client class : _start_main_loop().
-
-There is a while loop that is used by the Ring daemon thread to poll_events(). The purpose of the poll_events() is to refresh the different events triggered by the daemon. For example, an incoming text message that would generate a certain event.
-
-## Rewriting or Recycling D-Bus
-
-It is a good idea to rewrite it to keep it as clean and logically consistent as possible. However, certain parts may stay in C++ for optimization purposes.
-
-## Serialization
-
-* Cython API: Should the Unicode be serialized in the wrappers?
-
-   Yes, to leverage the serialization steps in the API using it.
-
-* RESTful API: Only JSON or mixed?
-
-   I think an API should have json and html at display the available routes correctly but it can be anything.
-
-## Callback to Javascript from RESTful API
-
-@TODO
-
-## REST vs WebSockets
-
-@TODO
