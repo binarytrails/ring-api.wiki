@@ -2,31 +2,31 @@
 
 It is the section where you write any uncertainties that you've encountered. If you find an answer, it is good idea to write it here to share it with others.
 
-## Threading: who controls who?
+## Client.py
 
-Location: ring_api/client.py : Client class : _start_main_loop().
+It is the middle controller between Python
+
+### Threading: who controls who?
 
 There is a while loop that is used by the Ring daemon thread to poll_events(). The purpose of the poll_events() is to refresh the different events triggered by the daemon. For example, an incoming text message that would generate a certain event.
 
-## Rewriting or Recycling D-Bus
+## Cython
 
-It is a good idea to rewrite it to keep it as clean and logically consistent as possible. However, certain parts may stay in C++ for optimization and reducing complexity purposes.
+### Rewriting or Recycling D-Bus
 
-## Serialization
+It is a good idea to rewrite it to keep it as clean and logically consistent as possible. However, certain parts may stay in C++ for optimization and reducing complexity purposes. For instance, registering cython callbacks is implemented directly in C++.
 
-* Cython API: Should the Unicode be serialized in the wrappers?
+### Serialization
 
-   Yes, to leverage the serialization steps in the API using it.
+* Should the Unicode be serialized in the wrappers?
 
-* RESTful API: Only JSON or mixed?
-
-   I think an API should have json and html at display the available routes correctly but it can be anything.
+   Yes, to leverage the serialization steps in the python code using it.
 
 ## Server side
 
 ### Callback to Javascript from RESTful API
 
-It works using WebSockets.
+It would work using WebSockets.
 
 ### REST vs WebSockets
 
