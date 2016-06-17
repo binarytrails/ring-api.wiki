@@ -48,7 +48,13 @@ This means that sockets will be used. The decision boils down to whether we shou
 
 #### WebSockets vs Socket.IO
 
-@TODO
+[Socket.IO](https://github.com/socketio/engine.io) contains WebSocket and adds the [fallback transports](https://github.com/socketio/engine.io/tree/master/lib/transports). The user can define them by passing *transports* option to the server constructor:
+
+    transports (<Array> String): transports to allow connections to (['polling', 'websocket'])
+
+The advantage of using the WebSockets is that they are directly integrated to HTML5. The counter part is that [they are not supported by everyone](http://caniuse.com/#feat=websockets).
+
+To ensure flexibility and support for a wider range of software, it would be better to use Socket.IO that contains the WebSocket implementation.
 
 #### REST + Sockets vs pure Sockets
 
