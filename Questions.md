@@ -22,17 +22,41 @@ It is a good idea to rewrite it to keep it as clean and logically consistent as 
 
    I think an API should have json and html at display the available routes correctly but it can be anything.
 
-## RESTful HTTP server
+## Server side
 
 ### Callback to Javascript from RESTful API
 
-@TODO
+It works using WebSockets.
 
 ### REST vs WebSockets
+
+> In REST, or REpresentational State Transfer, is another abstraction for creating API’s for applications in a standardized way. They are fundamentally similar in that they receive to Requests for information, and then Responding to the request.
+
+> REST organizes these Requests in predictable ways, using HTTP operation types, or verbs, to contruct appropriate responses. Requests originate from the client, and the common HTTP verbs include GET, POST, PUT, DELETE but there are several others. They correspond to expected operations, retrieving data, submitting data, updating data, and deleting data.
+
+> The limitation with HTTP was that it was a “pull” paradigm. The browser would request or pull information from servers, but the server couldn’t push data to the browser when it wanted to. This means that browsers would have to poll the server for new information by repeating requests every so many seconds or minutes to see if there was anything new.
+
+> For more real time interaction, or real time transfer or streaming of data, HTTP and REST aren’t the best suited protocol and abstraction combination. This is where Sockets and WebSockets shine."
+
+Source : [WebSockets vs REST: Understanding the Difference](https://www.pubnub.com/blog/2015-01-05-websockets-vs-rest-api-understanding-the-difference/)
+
+> A WebSocket is a standard protocol for two-way data transfer between a client and server. The WebSockets protocol does not run over HTTP, instead it is a separate implementation on top of TCP.A WebSocket is a standard protocol for two-way data transfer between a client and server. The WebSockets protocol does not run over HTTP, instead it is a separate implementation on top of TCP.
+
+Source: [WebSockets](https://www.fullstackpython.com/websockets.html)
+
+This means that sockets will be used. The decision boils down to whether we should only use sockets or a combination of a REST (HTTP) server used by the web client to *pull* the data from the Ring-daemon with the sockets (TCP) to allow the Ring-daemon to *push* the data to the web client.
+
+#### WebSockets vs Socket.IO
+
+@TODO
+
+#### REST + Sockets vs pure Sockets
 
 @TODO
 
 ### Technology choice
+
+**Update 1:** This depends on the previous *REST vs Sockets* section.
 
 The goal is define a multi-threaded RESTful server supporting OOP (in class views).
 
