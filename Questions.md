@@ -4,7 +4,7 @@ It is the section where you write any uncertainties that you've encountered. If 
 
 ## Client.py
 
-It is the middle controller between Python
+It is the middle main controller.
 
 ### Threading: who controls who?
 
@@ -24,7 +24,7 @@ It is a good idea to rewrite it to keep it as clean and logically consistent as 
 
 ## Server side
 
-### Callback to Javascript from RESTful API
+### Callback to JavaScript from web server
 
 It would work using WebSockets.
 
@@ -46,23 +46,13 @@ Source: [WebSockets](https://www.fullstackpython.com/websockets.html)
 
 This means that sockets will be used. The decision boils down to whether we should only use sockets or a combination of a REST (HTTP) server used by the web client to *pull* the data from the Ring-daemon with the sockets (TCP) to allow the Ring-daemon to *push* the data to the web client.
 
-#### WebSockets vs Socket.IO
-
-[Socket.IO](https://github.com/socketio/engine.io) contains WebSocket and adds the [fallback transports](https://github.com/socketio/engine.io/tree/master/lib/transports). The user can define them by passing *transports* option to the server constructor:
-
-    transports (<Array> String): transports to allow connections to (['polling', 'websocket'])
-
-The advantage of using the WebSockets is that they are directly integrated to HTML5. The counter part is that [they are not supported by everyone](http://caniuse.com/#feat=websockets).
-
-To ensure flexibility and support for a wider range of software, it would be better to use Socket.IO that contains the WebSocket implementation.
-
 #### REST + Sockets vs pure Sockets
 
 @TODO
 
 ### Technology choice
 
-**Update 1:** This depends on the previous *REST vs Sockets* section.
+**Update:** This depends on the previous *REST vs Sockets* section.
 
 The goal is define a multi-threaded RESTful server supporting OOP (in class views).
 
@@ -75,14 +65,13 @@ Three ways to do it:
 
 2. Standalone CherryPy or CherryPy + Bottle
 
-By itself, CherryPy is not aware of the HTTP GET, POST etc. WSGI things.
+    By itself, CherryPy is not aware of the HTTP GET, POST etc. WSGI things.
 
-> The easiest way to increase performance is to install a multi-threaded server library like paste or cherrypy and tell Bottle to use that instead of the single-threaded default server -- [bottlepy.org](http://bottlepy.org/docs/dev/deployment.html)
+    > The easiest way to increase performance is to install a multi-threaded server library like paste or cherrypy and tell Bottle to use that instead of the single-threaded default server -- [bottlepy.org](http://bottlepy.org/docs/dev/deployment.html)
 
-See restfulserver/cherrypy draft:
+    See restfulserver/cherrypy draft:
 
-    1. You can host a foreign WSGI application with the CherryPy server
-    2. A CherryPy application can be hosted by another WSGI server
+        1. You can host a foreign WSGI application with the CherryPy server
+        2. A CherryPy application can be hosted by another WSGI server
 
 3. Twisted
-
