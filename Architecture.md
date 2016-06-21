@@ -40,5 +40,5 @@ The API modules which are located in the *restfulserver/api/* are receiving an i
 
 This is a general layout that we should respect in all of the API modules located in */restfulserver/api/*. As the API will become bigger, we should keep it intuitive and consistent.
 
-@TODO Define standards in a separate repository to make it easy to add it for other APIs as a submodule.
+See [REST API Standards](https://github.com/sevaivanov/ring-api/wiki/REST-API-Standards).
 
