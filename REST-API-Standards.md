@@ -1,6 +1,6 @@
 # REST API Standards
 
-Taken from the [White House Web API Standards](https://github.com/WhiteHouse/api-standards) which [is under CC0 license](https://github.com/WhiteHouse/api-standards/issues/49).
+Inspired from the [White House Web API Standards](https://github.com/WhiteHouse/api-standards) which [is under CC0 license](https://github.com/WhiteHouse/api-standards/issues/49), and improved by us.
 
 * [Guidelines](#guidelines)
 * [Pragmatic REST](#pragmatic-rest)
@@ -23,10 +23,12 @@ This document borrows heavily from:
 * [API Facade Pattern](http://apigee.com/about/resources/ebooks/api-fa%C3%A7ade-pattern), by Brian Mulloy, Apigee
 * [Web API Design](http://pages.apigee.com/web-api-design-ebook.html), by Brian Mulloy, Apigee
 * [Fielding's Dissertation on REST](http://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm)
+* [
+Best practices for a pragmatic restful API](http://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api) by Vinay Sahni
 
 ## Pragmatic REST
 
-These guidelines aim to support a truly RESTful API. Here are a few exceptions:
+These guidelines aim to define a truly RESTful API. Here are a few exceptions:
 * Put the version number of the API in the URL (see examples below). Don’t accept any requests that do not specify a version number.
 * Allow users to request formats like JSON or XML like this:
     * http://example.gov/api/v1/magazines.json
@@ -79,14 +81,16 @@ These guidelines aim to support a truly RESTful API. Here are a few exceptions:
 HTTP verbs, or methods, should be used in compliance with their definitions under the [HTTP/1.1](http://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html) standard.
 The action taken on the representation will be contextual to the media type being worked on and its current state. Here's an example of how HTTP verbs map to create, read, update, delete operations in a particular context:
 
-| HTTP METHOD | POST            | GET       | PUT         | DELETE |
-| ----------- | --------------- | --------- | ----------- | ------ |
-| CRUD OP     | CREATE          | READ      | UPDATE      | DELETE |
-| /dogs       | Create new dogs | List dogs | Bulk update | Delete all dogs |
-| /dogs/1234  | Error           | Show Bo   | If exists, update Bo; If not, error | Delete Bo |
+| METHOD | URL         | ACTION                      |
+|--------|-------------|-----------------------------|
+| GET    | /tickets    | Retrieves a list of tickets |
+| GET    | /tickets/12 | Retrieves a specific ticket |
+| POST   | /tickets    | Creates a new ticket        |
+| PUT    | /tickets/12 | Updates ticket #12          |
+| PATCH  | /tickets/12 | Partially updates ticket #12|
+| DELETE | /tickets/12 | Deletes ticket #12          |
 
-(Example from Web API Design, by Brian Mulloy, Apigee.)
-
+(Example from Best practices for a pragmatic restful API, by Vinay Sahni)
 
 ## Responses
 
@@ -103,7 +107,6 @@ No values in keys:
       {"id": "834", "name": "Water Quality"}
     ],
 
-
 ### Bad examples
 
 Values in keys:
@@ -112,7 +115,6 @@ Values in keys:
       {"125": "Environment"},
       {"834": "Water Quality"}
     ],
-
 
 ## Error handling
 
