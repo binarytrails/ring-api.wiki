@@ -4,6 +4,10 @@
 * [REST API Standards](https://github.com/sevaivanov/ring-api/wiki/REST-API-Standards)
 * [Questions](https://github.com/sevaivanov/ring-api/wiki/Questions)
 
+# Contributing
+
+The drafts are located in [ring-api/extra/wiki-drafts/](https://github.com/sevaivanov/ring-api/tree/master/ring_api/extra/wiki-drafts). Publish only the documentation approved by the team members.
+
 # Introduction
 
 The documentation is at its early stage.
