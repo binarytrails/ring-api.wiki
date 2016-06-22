@@ -1,7 +1,6 @@
 # Index
 
 * [Research](https://github.com/sevaivanov/ring-for-the-web#Research)
-* [Architecture](https://github.com/sevaivanov/ring-api/wiki/Architecture)
 * [REST API Standards](https://github.com/sevaivanov/ring-api/wiki/REST-API-Standards)
 * [Questions](https://github.com/sevaivanov/ring-api/wiki/Questions)
 
