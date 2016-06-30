@@ -123,10 +123,11 @@ Error responses should include a common HTTP status code and a message for the d
       "message" : "Description of the problem"
     }
 
-Use three simple, common response codes indicating (1) success, (2) failure due to client-side problem, (3) failure due to server-side problem:
+Status HTTP error codes:
 
 * 200 - OK
 * 400 - Bad Request
+* 404 - Not found
 * 500 - Internal Server Error
 
 
