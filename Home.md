@@ -4,7 +4,7 @@
 * Ring API
     * Python
     * Web interface
-* [FAQ](FAQ.md)
+* [FAQ](https://github.com/sevaivanov/ring-api/wiki/Faq)
 
 The documentation is at its early stage.
 
@@ -40,4 +40,6 @@ At the start, it imports the generated shared Cython library *dring_cython.so* a
 
 # Contributing
 
-The drafts are located in [ring-api/extra/wiki-drafts/](https://github.com/sevaivanov/ring-api/tree/master/extra/wiki-drafts). Publish only the documentation approved by the team members.
+The drafts are located in [ring-api/extra/wiki-drafts/](https://github.com/sevaivanov/ring-api/tree/master/extra/wiki-drafts).
+
+Publish only the documentation approved by the team members.
