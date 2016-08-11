@@ -1,14 +1,14 @@
 # Index
 
-* [Introduction](https://github.com/sevaivanov/ring-api/wiki/Home)
-* [Ring API]()
+* [Introduction](https://github.com/sevaivanov/ring-api/wiki/Home#what-it-is)
+* Ring API
     * Python
     * Web interface
 * [FAQ](https://github.com/sevaivanov/ring-api/wiki/FAQ)
 
 The documentation is at its early stage.
 
-# What is is?
+# What it is?
 
 For those of you who just came to know this project, Ring is a peer-to-peer software for telecommunication. It makes it possible for users to stream video and audio to place calls or exchange text messages. Many additionnal features like sending GIFs, file-sharing, multi-device and even mining usernames are currently in development. All of the exchanged data is encrypted in real-time. There is no central server. Users search an OpenDHT network made of [D]istributed [H]ash [T]ables to find peers and establish encrypted communications. An analogy of it would be going outside to discover the world without a central established meeting point hosted by a certain authority.
 
@@ -26,7 +26,7 @@ Python has enormous amounts of stable libraries and is a fast growing mature lan
 
 Here is its basic conceptual flow:
 
-![ring-api](diagrams/ring-api.svg)
+![ring-api flow image](https://raw.githubusercontent.com/wiki/sevaivanov/ring-api/diagrams/ring-api.svg)
 
 The *client.py* contains the Client class. This class is the controller of both dring and server parties. It implements the threading logic and is the entry point of ring\_api. The \__main__.py entry point called by ```python -m ring_api``` module instantiates the class, which acts according to the provided user's options.
 
