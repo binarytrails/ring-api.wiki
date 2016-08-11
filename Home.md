@@ -4,7 +4,7 @@
 * Ring API
     * Python
     * Web interface
-* [FAQ](https://github.com/sevaivanov/ring-api/wiki/FAQ)
+* [FAQ](FAQ.md)
 
 The documentation is at its early stage.
 
@@ -26,7 +26,7 @@ Python has enormous amounts of stable libraries and is a fast growing mature lan
 
 Here is its basic conceptual flow:
 
-![ring-api flow image](https://raw.githubusercontent.com/wiki/sevaivanov/ring-api/diagrams/ring-api.svg)
+![ring-api flow diagram](https://raw.githubusercontent.com/wiki/sevaivanov/ring-api/diagrams/ring-api.png)
 
 The *client.py* contains the Client class. This class is the controller of both dring and server parties. It implements the threading logic and is the entry point of ring\_api. The \__main__.py entry point called by ```python -m ring_api``` module instantiates the class, which acts according to the provided user's options.
 
