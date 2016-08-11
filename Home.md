@@ -1,21 +1,43 @@
 # Index
 
-* [Research](https://github.com/sevaivanov/ring-for-the-web#Research)
-* [REST API Standards](https://github.com/sevaivanov/ring-api/wiki/REST-API-Standards)
-* [Questions](https://github.com/sevaivanov/ring-api/wiki/Questions)
-
-# Contributing
-
-The drafts are located in [ring-api/extra/wiki-drafts/](https://github.com/sevaivanov/ring-api/tree/master/ring_api/extra/wiki-drafts). Publish only the documentation approved by the team members.
-
-# Introduction
+* [Introduction](https://github.com/sevaivanov/ring-api/wiki/Home)
+* [Ring API]()
+    * Python
+    * Web interface
+* [FAQ](https://github.com/sevaivanov/ring-api/wiki/FAQ)
 
 The documentation is at its early stage.
 
-We performed a [research](https://github.com/sevaivanov/ring-for-the-web/blob/master/README.md) of possible ways to integrate [Ring-for-the-web](https://github.com/sevaivanov/ring-for-the-web) which led us to this solution.
+# What is is?
 
-Traditionally [Ring-daemon](https://gerrit-ring.savoirfairelinux.com/#/admin/projects/ring-daemon) was implemented using D-Bus client for communication. However, it is not present on any platform other than Gnu / Linux. Thus, the daemon *dring* has to be statically compiled with the top layers using it. The purpose of Ring-cython is to externalize the Ring-daemon functionality to enable direct communication with its process.
+For those of you who just came to know this project, Ring is a peer-to-peer software for telecommunication. It makes it possible for users to stream video and audio to place calls or exchange text messages. Many additionnal features like sending GIFs, file-sharing, multi-device and even mining usernames are currently in development. All of the exchanged data is encrypted in real-time. There is no central server. Users search an OpenDHT network made of [D]istributed [H]ash [T]ables to find peers and establish encrypted communications. An analogy of it would be going outside to discover the world without a central established meeting point hosted by a certain authority.
 
-**Why not integrate a C++ RESTful server?**
+The beauty of this project is in the bounding to the idea of direct interactions between living things. Indeed, it extends to anything and everything including the IoT (Internet Of Things), surveillance networks and so forth. Yes, at the moment its primary clients are humans. However, any device capable of transmitting multimedia would be suitable for the use of the Ring core.
 
-The eligible libraries are listed in the [ring-for-the-web](https://github.com/sevaivanov/ring-for-the-web/tree/master/Server/Cpp#libraries) repository. It turns out that there are not many possibilities. Nevertheless, Restbed seemed the most promising one, but would it still be on the long run? The disadvantage of using Cython is that it takes more time to rewrite the interfaces to wrap them with Python but once it is done, the maintenance is minimal and the adjustments are made very quickly. Cython was created 8 years ago (2007) and Python in 1991. They are therefore certainly more mature than our best choices of C++ frameworks. It makes it a lot less probable that everything would go south on the internals. Fast-development opens the door to a lot of possibilities. For instance, unit and integration tests could be implemented to test the core of the Ring project with complex User Stories in no time. Benchmarks using build-in Python timing libraries are also there. What about the flexibility? Implementing in a High-Level language wouldn't make changing a REST framework a whole new mission. It would also be possible to write custom APIs of all kinds for different requirements. Finally, Cython allows to externalize parts of code directly in C / C++ which provides strictly objectively the best of both worlds.
+What about hacking, then?
+
+The project is built in the C++11 programming language with its primary interface being the D-Bus, which is an IPC (inter-process communication) only present on Gnu / Linux. Writing an API (application programming interface) for the Ring project would be a way of extending it to anything capable of using its functionalities.
+
+The main idea was to bundle the Ring-daemon with a RESTful server to allow anything to communicate with it using the web protocols. However, after a thoughtful [research](https://github.com/sevaivanov/ring-for-the-web#introduction) of possible ways to achieve this, it was decided that we would go further. We wrapped the Ring-daemon using Cython which exposed the Ring-daemon to the Python echosphere. Nevertheless, the RESTful server is present but is not mandatory for hacking.
+
+Python has enormous amounts of stable libraries and is a fast growing mature language. In fact, it opens the Ring project to developers that can quickly hack or architect any project ideas using Ring as a decentralized multimedia core over an OpenDHT network.
+
+# How it works?
+
+Here is its basic conceptual flow:
+
+![ring-api](diagrams/ring-api.svg)
+
+The *client.py* contains the Client class. This class is the controller of both dring and server parties. It implements the threading logic and is the entry point of ring\_api. The \__main__.py entry point called by ```python -m ring_api``` module instantiates the class, which acts according to the provided user's options.
+
+At the start, it imports the generated shared Cython library *dring_cython.so* and creates an instance from it. From this point, depending on the user's options:
+
+* It starts *server.py* (which is written with Flask-restful framework) along with the dring instance which the server will use to directly interact with the Ring-daemon
+
+<p style="text-align:center">OR</p>
+
+* It acts as a module used in a script or interpreter and it waits for manually triggered actions passing through the client interface.
+
+# Contributing
+
+The drafts are located in [ring-api/extra/wiki-drafts/](https://github.com/sevaivanov/ring-api/tree/master/extra/wiki-drafts). Publish only the documentation approved by the team members.
